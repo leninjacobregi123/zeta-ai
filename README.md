@@ -52,6 +52,13 @@ The only network call made by Zeta is fetching the **public closed-caption track
 
 ---
 
+
+https://github.com/user-attachments/assets/b4939441-60c9-40b5-b1c5-4ab94169b8b6
+
+
+
+
+
 ## 🛠️ Tech Stack
 
 ### Frontend
