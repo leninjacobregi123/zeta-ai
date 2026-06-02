@@ -1,0 +1,116 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Zeta AI — Docker Compose
+#
+# Services:
+#   ollama    — Local LLM inference engine (GPU-accelerated)
+#   backend   — FastAPI REST API
+#   frontend  — React SPA served by nginx
+#
+# Usage:
+#   docker compose up -d            # start all services
+#   docker compose logs -f          # tail logs
+#   docker compose down             # stop and remove containers
+#   docker compose down -v          # also remove named volumes
+#
+# First-run model pull (run once after `docker compose up -d`):
+#   docker exec zeta_ollama ollama pull llama3.2
+#   docker exec zeta_ollama ollama pull mxbai-embed-large
+# ══════════════════════════════════════════════════════════════════════════════
+
+services:
+
+  # ── Ollama — local LLM & embedding inference ─────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: zeta_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+    volumes:
+      # Persist downloaded model weights across restarts
+      - ollama_models:/root/.ollama
+    networks:
+      - zeta_net
+    # ── GPU passthrough (NVIDIA) ───────────────────────────────────────────────
+    # Requires: nvidia-container-toolkit installed on the host.
+    # Comment out the `deploy` block if you do not have an NVIDIA GPU.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+
+  # ── Backend — FastAPI ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: zeta-ai/backend:latest
+    container_name: zeta_backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-9000}:9000"
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"
+      LLM_MODEL: "${LLM_MODEL:-llama3.2}"
+      EMBED_MODEL: "${EMBED_MODEL:-mxbai-embed-large}"
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - zeta_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 5
+
+
+  # ── Frontend — React SPA (nginx) ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Baked into the JS bundle at build time — must point to the host-accessible backend URL
+        VITE_API_URL: "${VITE_API_URL:-http://localhost:9000}"
+    image: zeta-ai/frontend:latest
+    container_name: zeta_frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - zeta_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+
+# ── Volumes ───────────────────────────────────────────────────────────────────
+volumes:
+  ollama_models:
+    driver: local
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+networks:
+  zeta_net:
+    driver: bridge

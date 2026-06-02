@@ -1,0 +1,23 @@
+# ── Core API framework ─────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+python-multipart==0.0.20
+
+# ── HTTP client ────────────────────────────────────────────────────────────────
+requests==2.32.3
+
+# ── Ollama Python SDK ──────────────────────────────────────────────────────────
+ollama==0.4.4
+
+# ── Vector maths (in-memory RAG) ───────────────────────────────────────────────
+numpy==2.2.0
+
+# ── YouTube caption extraction ─────────────────────────────────────────────────
+yt-dlp==2024.11.18
+
+# ── Progress bars ──────────────────────────────────────────────────────────────
+tqdm==4.67.1
+
+# ── Linux keyring (yt-dlp browser cookie decryption on Linux) ─────────────────
+secretstorage==3.3.3

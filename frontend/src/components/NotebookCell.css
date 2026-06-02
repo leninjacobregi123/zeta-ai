@@ -1,0 +1,164 @@
+.notebook-cell {
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.notebook-cell:hover {
+  border-color: #4a4a4a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #1e1e1e;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.cell-type {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.cell-type.markdown {
+  background: #0066cc;
+  color: white;
+}
+
+.cell-type.code {
+  background: #00cc66;
+  color: #000;
+}
+
+.cell-type.chat {
+  background: #9966ff;
+  color: white;
+}
+
+.cell-type.analysis {
+  background: #ff9933;
+  color: #000;
+}
+
+.cell-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.cell-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #999;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell-btn:hover {
+  background: #333;
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+.cell-btn.execute:hover {
+  border-color: #00cc66;
+  color: #00cc66;
+}
+
+.cell-btn.delete:hover {
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.cell-input {
+  padding: 16px;
+  background: #2a2a2a;
+}
+
+.cell-markdown textarea {
+  width: 100%;
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  padding: 12px;
+  color: #e0e0e0;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.9em;
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.cell-markdown textarea:focus {
+  border-color: #4a9eff;
+}
+
+.cell-code {
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cell-chat textarea,
+.cell-analysis textarea {
+  width: 100%;
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  padding: 12px;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 0.9em;
+  outline: none;
+  resize: vertical;
+}
+
+.cell-chat textarea:focus,
+.cell-analysis textarea:focus {
+  border-color: #4a9eff;
+}
+
+.cell-preview {
+  margin-top: 12px;
+  padding: 12px;
+  background: #1e1e1e;
+  border-radius: 4px;
+  border: 1px solid #3a3a3a;
+}
+
+.cell-preview h1,
+.cell-preview h2,
+.cell-preview h3 {
+  margin: 10px 0 5px 0;
+}
+
+.cell-output {
+  padding: 16px;
+  background: #1e1e1e;
+  border-top: 1px solid #3a3a3a;
+  overflow-x: auto;
+}
+
+.cell-output pre {
+  margin: 0;
+  color: #00cc66;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.85em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

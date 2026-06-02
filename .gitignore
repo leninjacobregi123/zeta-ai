@@ -1,0 +1,52 @@
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# ── Node / Frontend ────────────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+
+# ── Secrets & Environment ──────────────────────────────────────────────────────
+.env
+backend/.env
+frontend/.env
+
+# ── Data / Temp ────────────────────────────────────────────────────────────────
+backend/downloads/
+backend/tmp/
+*.db
+*.db-lock
+*.db.lock
+
+# ── Logs ───────────────────────────────────────────────────────────────────────
+*.log
+*.log.*
+
+# ── Docker volumes ─────────────────────────────────────────────────────────────
+# (managed by Docker, not tracked in git)
+
+# ── Test artefacts ─────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+playwright-report/
+test-results/
+
+# ── Editor ─────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
